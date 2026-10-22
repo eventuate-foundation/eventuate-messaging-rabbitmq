@@ -1,7 +1,7 @@
 package io.eventuate.messaging.rabbitmq.spring.consumer;
 
-import io.eventuate.coordination.leadership.LeaderSelectorFactory;
-import io.eventuate.coordination.leadership.zookeeper.ZkLeaderSelector;
+import io.eventuate.common.coordination.leadership.LeaderSelectorFactory;
+import io.eventuate.common.zookeeper.ZkLeaderSelector;
 import io.eventuate.messaging.partitionmanagement.*;
 import org.apache.curator.framework.CuratorFramework;
 import org.apache.curator.framework.CuratorFrameworkFactory;

@@ -3,13 +3,13 @@ dependencies {
     api project(":eventuate-messaging-rabbitmq-spring-common")
 
     implementation "org.springframework.boot:spring-boot-starter:$springBootVersion"
-    implementation "io.eventuate.common:eventuate-common-coordination-leadership:$eventuateCommonVersion"
+    implementation "io.eventuate.common.coordination.leadership:eventuate-common-coordination-leadership:$eventuateCommonCoordinationLeadershipVersion"
     api "io.eventuate.common.messaging:eventuate-messaging-partition-management:$eventuateMessagingPartitionManagementVersion"
 
     implementation "org.apache.curator:curator-framework:$curatorVersion"
     implementation "org.apache.curator:curator-recipes:$curatorVersion"
-    implementation "io.eventuate.common:eventuate-common-coordination-leadership-zookeeper:$eventuateCommonVersion"
-    implementation "io.eventuate.common:eventuate-common-json-mapper:$eventuateCommonVersion"
+    implementation "io.eventuate.common.zookeeper:eventuate-common-coordination-leadership-zookeeper:$eventuateCommonZookeeperVersion"
+    implementation "io.eventuate.common.json:eventuate-common-json-mapper:$eventuateCommonJsonVersion"
     implementation "io.eventuate.util:eventuate-util-test:$eventuateUtilVersion"
     testImplementation "org.springframework.boot:spring-boot-starter-test:$springBootVersion"
     testImplementation "com.google.guava:guava:$guavaVersion"

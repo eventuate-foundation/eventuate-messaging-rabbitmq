@@ -62,7 +62,8 @@ gradle.projectsEvaluated {
 dockerCompose {
     projectName = null
     environment.put "DOCKER_IMAGE_TAG", dockerImageTag
-    environment.put "EVENTUATE_COMMON_VERSION", eventuateCommonImageVersion
+    environment.put "EVENTUATE_COMMON_DATABASE_VERSION", eventuateCommonDatabaseImageVersion
+    environment.put "EVENTUATE_COMMON_ZOOKEEPER_VERSION", eventuateCommonZookeeperImageVersion
 
     publish {
         projectName = null

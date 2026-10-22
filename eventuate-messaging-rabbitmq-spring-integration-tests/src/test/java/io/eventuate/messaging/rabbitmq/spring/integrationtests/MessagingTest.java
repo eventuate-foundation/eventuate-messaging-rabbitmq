@@ -2,7 +2,7 @@ package io.eventuate.messaging.rabbitmq.spring.integrationtests;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import io.eventuate.coordination.leadership.zookeeper.ZkLeaderSelector;
+import io.eventuate.common.zookeeper.ZkLeaderSelector;
 import io.eventuate.messaging.partitionmanagement.CoordinatorFactory;
 import io.eventuate.messaging.partitionmanagement.CoordinatorFactoryImpl;
 import io.eventuate.messaging.partitionmanagement.tests.AbstractMessagingTest;

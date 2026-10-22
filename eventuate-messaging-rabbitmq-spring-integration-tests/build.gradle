@@ -4,7 +4,7 @@ dependencies {
     implementation project(":eventuate-messaging-rabbitmq-spring-consumer")
     implementation "org.springframework.boot:spring-boot-starter:$springBootVersion"
 
-    implementation "io.eventuate.common:eventuate-common-coordination-leadership-zookeeper:$eventuateCommonVersion"
+    implementation "io.eventuate.common.zookeeper:eventuate-common-coordination-leadership-zookeeper:$eventuateCommonZookeeperVersion"
     implementation "io.eventuate.common.messaging:eventuate-messaging-partition-management-tests:$eventuateMessagingPartitionManagementVersion"
     testImplementation "io.eventuate.common.messaging:eventuate-messaging-partition-management:$eventuateMessagingPartitionManagementVersion"
 

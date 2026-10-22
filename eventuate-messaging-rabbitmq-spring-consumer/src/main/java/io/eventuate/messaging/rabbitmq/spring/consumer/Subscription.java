@@ -1,8 +1,8 @@
 package io.eventuate.messaging.rabbitmq.spring.consumer;
 
 import com.rabbitmq.client.*;
-import io.eventuate.coordination.leadership.LeaderSelectedCallback;
-import io.eventuate.coordination.leadership.LeadershipController;
+import io.eventuate.common.coordination.leadership.LeaderSelectedCallback;
+import io.eventuate.common.coordination.leadership.LeadershipController;
 import io.eventuate.messaging.partitionmanagement.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
