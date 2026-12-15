@@ -13,7 +13,7 @@ orbs:
             description: the resource class, which determines the platform
             type: string
         docker:
-          - image: cimg/base:stable
+          - image: cimg/base:current
         resource_class: <<parameters.resource_class>>
         steps:
           - checkout
@@ -30,7 +30,7 @@ orbs:
             description: the script to execute
             type: string
         docker:
-          - image: cimg/base:stable
+          - image: cimg/base:current
         steps:
           - checkout
           - setup_remote_docker
