@@ -19,7 +19,7 @@ allprojects {
 }
 
 apply plugin: "io.eventuate.plugins.gradle.publish.EventuatePublish"
-apply plugin: "io.eventuate.plugins.gradle.publish.EventuatePublishDockerImages"
+apply plugin: "io.eventuate.plugins.gradle.publish.PublishMultiArchContainerImages"
 
 
 subprojects {
@@ -64,12 +64,10 @@ dockerCompose {
     environment.put "DOCKER_IMAGE_TAG", dockerImageTag
     environment.put "EVENTUATE_COMMON_DATABASE_VERSION", eventuateCommonDatabaseImageVersion
     environment.put "EVENTUATE_COMMON_ZOOKEEPER_VERSION", eventuateCommonZookeeperImageVersion
+}
 
-    publish {
-        projectName = null
-        useComposeFiles = ["docker-compose.yml"]
-        removeContainers = project.ext.removeContainers.toBoolean()
-    }
+publishMultiArch {
+    image "eventuateio/eventuate-rabbitmq"
 }
 tasks.withType(Test).configureEach {
     useJUnitPlatform()

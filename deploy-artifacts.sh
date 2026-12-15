@@ -1,6 +1,5 @@
 #! /bin/bash -e
 
-docker login -u ${DOCKER_USER_ID?} -p ${DOCKER_PASSWORD?}
+# Publishes the jars. deploy-multi-arch.sh publishes the eventuate-rabbitmq image
 
 ./gradlew publishEventuateArtifacts
-./gradlew publishEventuateDockerImages
