@@ -43,18 +43,27 @@ orbs:
 workflows:
   build-test-and-deploy:
     jobs:
+      - eventuate-gradle-build-and-test/build-and-test:
+          name: build-and-test-intel
+          script: ./build-and-test-all.sh
+          java_version_to_install: "17"
+          resource_class: medium
       - native-image/build:
           name: build-native-image-rabbitmq-intel
           script: ./build-docker-image-native.sh $RABBITMQ_MULTI_ARCH_IMAGE rabbitmq/Dockerfile rabbitmq
           resource_class: medium
           context:
             - publish
+          requires:
+            - build-and-test-intel
       - native-image/build:
           name: build-native-image-rabbitmq-arm
           script: ./build-docker-image-native.sh $RABBITMQ_MULTI_ARCH_IMAGE rabbitmq/Dockerfile rabbitmq
           resource_class: arm.medium
           context:
             - publish
+          requires:
+            - build-and-test-intel
       - native-image/merge:
           name: build-multi-arch-image-rabbitmq
           script: ./merge-docker-image-multi-arch.sh $RABBITMQ_MULTI_ARCH_IMAGE
@@ -65,21 +74,21 @@ workflows:
             - build-native-image-rabbitmq-arm
       - eventuate-gradle-build-and-test/build-and-test:
           name: test-rabbitmq-multi-arch-intel
-          script: . ./set-multi-arch-image-env-vars.sh && ./build-and-test-all.sh
+          script: ./build-and-test-all.sh --multi-arch
           java_version_to_install: "17"
           resource_class: medium
           requires:
             - build-multi-arch-image-rabbitmq
       - eventuate-gradle-build-and-test/build-and-test:
           name: test-rabbitmq-multi-arch-arm
-          script: . ./set-multi-arch-image-env-vars.sh && ./build-and-test-all.sh
+          script: ./build-and-test-all.sh --multi-arch
           java_version_to_install: "17"
           resource_class: arm.medium
           requires:
             - build-multi-arch-image-rabbitmq
       - eventuate-gradle-build-and-test/build-and-test:
           name: deploy-artifacts
-          script: . ./set-multi-arch-image-env-vars.sh && ./deploy-artifacts.sh
+          script: ./deploy-artifacts.sh
           java_version_to_install: "17"
           resource_class: medium
           context:
@@ -89,7 +98,7 @@ workflows:
             - test-rabbitmq-multi-arch-arm
       - eventuate-gradle-build-and-test/build-and-test:
           name: deploy-multi-arch
-          script: . ./set-multi-arch-image-env-vars.sh && ./deploy-multi-arch.sh
+          script: ./deploy-multi-arch.sh
           java_version_to_install: "17"
           resource_class: medium
           context:
